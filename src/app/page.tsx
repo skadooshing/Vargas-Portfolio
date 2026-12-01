@@ -5,7 +5,9 @@ import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
+import { FileTextIcon, MailIcon } from "lucide-react";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
@@ -29,6 +31,26 @@ export default function Page() {
                 delay={BLUR_FADE_DELAY}
                 text={DATA.description}
               />
+              <BlurFade delay={BLUR_FADE_DELAY * 2}>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  <a
+                    href={DATA.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonVariants({ size: "sm" })}
+                  >
+                    <FileTextIcon className="mr-2 size-4" />
+                    View Resume
+                  </a>
+                  <a
+                    href={`mailto:${DATA.contact.email}`}
+                    className={buttonVariants({ variant: "outline", size: "sm" })}
+                  >
+                    <MailIcon className="mr-2 size-4" />
+                    Email Me
+                  </a>
+                </div>
+              </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY}>
               <Avatar className="size-28 border">
@@ -204,15 +226,22 @@ export default function Page() {
                 Get in Touch
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Want to chat? Just shoot me a dm{" "}
+                Want to chat? Send me a message{" "}
                 <Link
-                  href={DATA.contact.social.X.url}
+                  href={DATA.contact.social.LinkedIn.url}
+                  target="_blank"
                   className="text-blue-500 hover:underline"
                 >
-                  with a direct question on LinkedIn
-                </Link>{"https://www.linkedin.com/in/patrick-v1/"}
-                and I&apos;ll respond whenever I can. I will ignore all
-                soliciting.
+                  on LinkedIn
+                </Link>{" "}
+                or{" "}
+                <a
+                  href={`mailto:${DATA.contact.email}`}
+                  className="text-blue-500 hover:underline"
+                >
+                  email me
+                </a>{" "}
+                and I&apos;ll get back to you as soon as I can.
               </p>
             </div>
           </BlurFade>

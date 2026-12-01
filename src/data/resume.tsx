@@ -12,6 +12,7 @@ export const DATA = {
   summary:
     "At the end of college, I decided to fully pursue my passion for technology and innovation—venturing into both Virtual Assistance and Software Development. Along the way, I earned Best Capstone, Academic Distinction, Academic Excellence, Leadership Award, and Scholastic Award, became a DICT Hackathon Finalist, and discovered my love for solving real-world problems through code. Today, I’m building a career that blends creativity, technical skill, and a drive to deliver impactful solutions.",
   avatarUrl: "/try.jpg",
+  resumeUrl: "Patrick_Vargas_Resume.pdf",
   skills: [
     "React",
     "Next.js",
@@ -62,7 +63,7 @@ export const DATA = {
       },
       email: {
         name: "Send Email",
-        url: "#",
+        url: "mailto:vargas.patrickc@gmail.com",
         icon: Icons.email,
 
         navbar: false,
@@ -78,20 +79,20 @@ export const DATA = {
       location: "Regional Government Center, Carig Sur 3500 Tuguegarao City, Philippines",
       title: "IT Officer & PBIDC Admin",
       logoUrl: "/dti-new.png",
-      start: "October 1, 2025",
-      end: "Currently Working",
+      start: "Oct 2025",
+      end: "Present",
       description:
         "Facilitates full liquidation of cash advances within prescribed time. Monitors fund liquidation and submit monthly report. Maintains proper procurement and financial records. Ensures uninterrupted provision of support services to PBIDC and NICC. Performs IT-related functions and submits monthly report based on the Key Performance Indicators set by DTI",
     },
     {
       company: "Codebility",
-      href: "Codebility.tech",
+      href: "https://codebility.tech",
       badges: [],
       location: "Remote",
-      title: "Admin",
+      title: "Admin Intern",
       logoUrl: "/codebility logo.jpg",
-      start: "August 2025",
-      end: "Currently An Intern",
+      start: "Aug 2025",
+      end: "Present",
       description:
         "Managed and maintained administrative systems, ensuring smooth daily operations through efficient scheduling, documentation, and correspondence handling. Oversaw database management and record-keeping for accuracy and compliance, streamlined reporting processes for quick decision-making, and coordinated with teams to support organizational goals and improve overall productivity",
     },
@@ -102,8 +103,8 @@ export const DATA = {
       location: "Onsite",
       title: "Full Stack Developer",
       logoUrl: "/pnp.png",
-      start: "February 2025",
-      end: "June 2025",
+      start: "Feb 2025",
+      end: "Jun 2025",
       description:
         "Implemented and designed a mobile application and implemented an admin dashboard for real-time monitoring of reports, with functionality for generating and printing summaries and managed comprehensive database operations, ensuring data integrity and efficient information retrieval.",
     },
@@ -114,8 +115,8 @@ export const DATA = {
       location: "Remote",
       title: "Wix Specialist",
       logoUrl: "/wix.png",
-      start: "November 2024",
-      end: "December 2024",
+      start: "Nov 2024",
+      end: "Dec 2024",
       description:
         "Designed and developed responsive, visually appealing websites using Wix Editor and Editor X. Implemented Wix Velo (Corvid) for dynamic functionality, including databases, custom forms, and interactive features.",
     },
@@ -124,10 +125,10 @@ export const DATA = {
       href: "https://www.rarejob.com.ph/",
       badges: [],
       location: "Tokyo, Japan",
-      title: "English as Secondary Langugae Tutor",
+      title: "English as a Second Language Tutor",
       logoUrl: "/rj.png",
-      start: "April 2023",
-      end: "October 2023",
+      start: "Apr 2023",
+      end: "Oct 2023",
       description:
         "Developed and delivered customized lesson plans tailored to each student’s proficiency level and learning needs. Ensured a balanced mix of speaking, listening, reading, and writing activities. Utilized various online platforms and interactive teaching tools to enhance engagement and learning effectiveness",
     },
@@ -152,9 +153,9 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "DEVELOPMENT OF ASSET TRACKING AND MANAGEMENT FOR PROPERTY PLANT AND EQUIPMENT",
-      href: "https://chatcollect.com",
-      dates: "November 2024 - Jan 2025",
+      title: "Asset Tracking and Management System for Property, Plant & Equipment",
+      href: "https://github.com/skadooshing/Development-of-Asset-Tracking-Management-of-Property-Plant-and-Equipment",
+      dates: "Nov 2024 - Jan 2025",
       active: true,
       description:
         "This project is a VB.NET-based asset tracking and management system designed to help organizations efficiently monitor, record, and maintain their Property, Plant, and Equipment (PPE). It enables accurate tracking of assets across departments, improves accountability, and minimizes asset misplacement or loss.",
@@ -166,9 +167,9 @@ export const DATA = {
       ],
       links: [
         {
-          type: "",
+          type: "Source",
           href: "https://github.com/skadooshing/Development-of-Asset-Tracking-Management-of-Property-Plant-and-Equipment",
-          icon: <Icons.globe className="size-3" />,
+          icon: <Icons.github className="size-3" />,
         },
       ],
       image: "/ppe2.png",
@@ -178,7 +179,7 @@ export const DATA = {
     {
       title: "E-Sumbong – Digital Complaint and Incident Reporting System",
       href: "https://github.com/skadooshing/E-sumbong",
-      dates: "February 2025 - June 2025",
+      dates: "Feb 2025 - Jun 2025",
       active: true,
       description:
         "E-Sumbong is a web-based complaint and incident reporting platform that allows citizens to securely report concerns, violations, or incidents to the appropriate authorities. It aims to streamline the reporting process, ensure faster response times, and promote transparency between the public and governing bodies.",
@@ -187,17 +188,12 @@ export const DATA = {
         "Ionic Angular",
         "MySQL",
         "Javascript",
-        "Bootsrap",
+        "Bootstrap",
         "PHP",
         "Laravel",
-        "Api Integration",
+        "API Integration",
       ],
       links: [
-        {
-          type: "Website",
-          href: "https://github.com/skadooshing/E-sumbong",
-          icon: <Icons.globe className="size-3" />,
-        },
         {
           type: "Source",
           href: "https://github.com/skadooshing/E-sumbong",
@@ -210,23 +206,18 @@ export const DATA = {
     {
       title: "Chatbot Integration",
       href: "https://www.facebook.com/profile.php?id=61573191396209",
-      dates: "Febuary 2025 - June 2025",
+      dates: "Feb 2025 - Jun 2025",
       active: true,
       description:
-        "The E-Sumbong Chatbot enables real-time, automated assistance for users, guiding them through the complaint submission process, answering frequently asked questions, and providing status updates on reported cases. This feature enhances accessibility, responsiveness, and user engagement by allowing citizens to interact with the system through a conversational interface—available 24/7",
+        "The E-Sumbong Chatbot enables real-time, automated assistance for users, guiding them through the complaint submission process, answering frequently asked questions, and providing status updates on reported cases. This feature enhances accessibility, responsiveness, and user engagement by allowing citizens to interact with the system through a conversational interface—available 24/7.",
       technologies: [
-        "Api Integration",
+        "API Integration",
       ],
       links: [
         {
-          type: "Website",
+          type: "Facebook Page",
           href: "https://www.facebook.com/profile.php?id=61573191396209",
           icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "",
-          href: "",
-          icon: <Icons.github className="size-3" />,
         },
       ],
       image: "/chatbot.png",
@@ -235,16 +226,16 @@ export const DATA = {
     {
       title: "E-Commerce Mobile App",
       href: "https://github.com/skadooshing/E-Commerce-Mobile-App",
-      dates: "March 2023 - April 2023",
+      dates: "Mar 2023 - Apr 2023",
       active: true,
       description:
-        "Developed a modern, user-friendly mobile application that delivers a seamless online shopping experience. This app enables customers to browse products, add items to their cart, make secure payments, and track orders directly from their smartphones. With personalized recommendations, real-time notifications, and an intuitive interface, it boosts convenience, accessibility, and customer engagement for online businesses.",
+        "Designed a modern, user-friendly mobile application that delivers a seamless online shopping experience. This app enables customers to browse products, add items to their cart, make secure payments, and track orders directly from their smartphones. With personalized recommendations, real-time notifications, and an intuitive interface, it boosts convenience, accessibility, and customer engagement for online businesses.",
       technologies: [
         "Figma",
       ],
       links: [
         {
-          type: "Website",
+          type: "Figma Design",
           href: "https://www.figma.com/design/0Te0yFoysFAyb9Joe8kxwQ/New_ByteWave?node-id=0-1&t=zkbshsrgU607zVfS-1",
           icon: <Icons.globe className="size-3" />,
         },
@@ -279,7 +270,7 @@ export const DATA = {
     },
     {
       title: "Internship",
-      dates: "February 2025 - June 2025",
+      dates: "Feb 2025 - Jun 2025",
       location: "Caggay, Tuguegarao City, Cagayan",
       description:
         "Completed an internship at PNP Police Regional Office 2 (PRO2), where I contributed to the design and development of E-Sumbong, a web-based public reporting platform. The system streamlines the submission, tracking, and resolution of citizen complaints, enhancing accessibility, operational efficiency, and transparency within the organization.",
@@ -296,13 +287,7 @@ export const DATA = {
         "Presented DERMAI at the International Convocation Series (ICAST), showcasing its concept as an AI-powered dermatological analysis and product verification platform. The presentation highlighted its potential to assist users in detecting skin conditions through 3D modeling and verifying product authenticity, aligning with global trends in health technology innovation",
       image:
         "/images.jpg",
-      links: [
-        {
-          title: "",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "",
-        },
-      ],
+      links: [],
     },
     {
       title: "What the Heck is Cloud?",
@@ -312,15 +297,7 @@ export const DATA = {
         "Attended the “What the Heck is Cloud?” seminar, which provided an introductory overview of Microsoft Azure and its core services. The session covered fundamental cloud computing concepts, deployment models, and practical applications, offering insights into leveraging Azure for scalable and efficient solutions.",
       image:
         "/csu.png",
-      win: "Best Data Hack",
-      mlh: "",
-      links: [
-        {
-          title: "",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "",
-        },
-      ],
+      links: [],
     },
   ],
 } as const;
