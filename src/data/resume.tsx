@@ -47,7 +47,7 @@ export const DATA = {
   
   contact: {
     email: "vargas.patrickc@gmail.com",
-    tel: "+63977161024",
+    tel: "+639771610264",
     social: {
       GitHub: {
         name: "GitHub",

@@ -15,12 +15,12 @@ const fontSans = FontSans({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: `${DATA.name} — ${DATA.headline}`,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
   openGraph: {
-    title: `${DATA.name}`,
+    title: `${DATA.name} — ${DATA.headline}`,
     description: DATA.description,
     url: DATA.url,
     siteName: `${DATA.name}`,
@@ -39,7 +39,8 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
+    title: `${DATA.name} — ${DATA.headline}`,
+    description: DATA.description,
     card: "summary_large_image",
   },
   verification: {
