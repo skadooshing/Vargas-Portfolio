@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon } from "lucide-react";
+import { BriefcaseIcon, FolderIcon, HomeIcon, MailIcon } from "lucide-react";
 
 export const DATA = {
   name: "Patrick Vargas",
@@ -7,12 +7,19 @@ export const DATA = {
   url: "https://vargas-portfolio.vercel.app/",
   location: "Tuguegarao City, Carig Sur",
   locationLink: "https://maps.app.goo.gl/LWsNuX4SZBTPpobdA",
+  headline: "Full-Stack Developer & IT Officer at DTI",
   description:
-    "Aspiring Software Developer based in Tuguegarao City. Passionate about building innovative solutions and making a positive impact. Actively sharing ideas and connecting with others on LinkedIn.",
+    "Software developer based in Tuguegarao City, building practical web and mobile solutions for government and businesses.",
+  stats: [
+    { value: "5", label: "Professional roles" },
+    { value: "4", label: "Featured projects" },
+    { value: "5", label: "Academic awards" },
+    { value: "Finalist", label: "DICT Hackathon" },
+  ],
   summary:
     "At the end of college, I decided to fully pursue my passion for technology and innovation—venturing into both Virtual Assistance and Software Development. Along the way, I earned Best Capstone, Academic Distinction, Academic Excellence, Leadership Award, and Scholastic Award, became a DICT Hackathon Finalist, and discovered my love for solving real-world problems through code. Today, I’m building a career that blends creativity, technical skill, and a drive to deliver impactful solutions.",
   avatarUrl: "/try.jpg",
-  resumeUrl: "Patrick_Vargas_Resume.pdf",
+  resumeUrl: "/Patrick_Vargas_Resume.pdf",
   skills: [
     "React",
     "Next.js",
@@ -34,6 +41,9 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/#work", icon: BriefcaseIcon, label: "Experience" },
+    { href: "/#projects", icon: FolderIcon, label: "Projects" },
+    { href: "/#contact", icon: MailIcon, label: "Contact" },
   ],
   
   contact: {
@@ -181,6 +191,7 @@ export const DATA = {
       href: "https://github.com/skadooshing/E-sumbong",
       dates: "Feb 2025 - Jun 2025",
       active: true,
+      featured: true,
       description:
         "E-Sumbong is a web-based complaint and incident reporting platform that allows citizens to securely report concerns, violations, or incidents to the appropriate authorities. It aims to streamline the reporting process, ensure faster response times, and promote transparency between the public and governing bodies.",
       technologies: [
