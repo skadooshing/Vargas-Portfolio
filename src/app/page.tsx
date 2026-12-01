@@ -209,8 +209,8 @@ export default function Page() {
                   href={DATA.contact.social.X.url}
                   className="text-blue-500 hover:underline"
                 >
-                  with a direct question on twitter
-                </Link>{" "}
+                  with a direct question on LinkedIn
+                </Link>{"https://www.linkedin.com/in/patrick-v1/"}
                 and I&apos;ll respond whenever I can. I will ignore all
                 soliciting.
               </p>
