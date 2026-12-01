@@ -7,7 +7,7 @@ export const DATA = {
   url: "https://vargas-portfolio.vercel.app/",
   location: "Tuguegarao City, Carig Sur",
   locationLink: "https://maps.app.goo.gl/LWsNuX4SZBTPpobdA",
-  headline: "Full-Stack Developer & IT Officer at DTI",
+  headline: "Full-Stack Developer & IT Officer",
   description:
     "Software developer based in Tuguegarao City, building practical web and mobile solutions for government and businesses.",
   stats: [
