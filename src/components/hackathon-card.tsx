@@ -1,6 +1,10 @@
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
+import React from "react";
 
 interface Props {
   title: string;
@@ -23,6 +27,8 @@ export function HackathonCard({
   image,
   links,
 }: Props) {
+  const [isExpanded, setIsExpanded] = React.useState(false);
+
   return (
     <li className="relative ml-10 py-4">
       <div className="absolute -left-16 top-2 flex items-center justify-center bg-white rounded-full">
@@ -35,21 +41,36 @@ export function HackathonCard({
         {dates && (
           <time className="text-xs text-muted-foreground">{dates}</time>
         )}
-        <h2 className="font-semibold leading-none">{title}</h2>
+        <h3 className="font-semibold leading-none">{title}</h3>
         {location && (
           <p className="text-sm text-muted-foreground">{location}</p>
         )}
         {description && (
-          <span className="prose dark:prose-invert text-sm text-muted-foreground">
-            {description}
-          </span>
+          <div>
+            <p
+              className={cn(
+                "text-sm text-muted-foreground",
+                !isExpanded && "line-clamp-2"
+              )}
+            >
+              {description}
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsExpanded(!isExpanded)}
+              aria-expanded={isExpanded}
+              className="mt-1 text-xs font-medium text-foreground hover:underline"
+            >
+              {isExpanded ? "Show less" : "Read more"}
+            </button>
+          </div>
         )}
       </div>
       {links && links.length > 0 && (
         <div className="mt-2 flex flex-row flex-wrap items-start gap-2">
-          {links?.map((link, idx) => (
+          {links.map((link, idx) => (
             <Link href={link.href} key={idx}>
-              <Badge key={idx} title={link.title} className="flex gap-2">
+              <Badge title={link.title} className="flex gap-2">
                 {link.icon}
                 {link.title}
               </Badge>

@@ -149,6 +149,7 @@ export default function Page() {
         </div>
       </section>
 
+      <div className="grid gap-14 md:grid-cols-2 md:gap-8">
       <section id="education" className="scroll-mt-12">
         <div className="flex min-h-0 flex-col gap-y-3">
           <SectionHeading title="Education" delay={BLUR_FADE_DELAY * 11} />
@@ -173,15 +174,28 @@ export default function Page() {
       <section id="skills" className="scroll-mt-12">
         <div className="flex min-h-0 flex-col gap-y-3">
           <SectionHeading title="Skills" delay={BLUR_FADE_DELAY * 13} />
-          <div className="flex flex-wrap gap-1">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 14 + id * 0.05}>
-                <Badge>{skill}</Badge>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {DATA.skills.map((group, id) => (
+              <BlurFade
+                key={group.category}
+                delay={BLUR_FADE_DELAY * 14 + id * 0.05}
+              >
+                <div className="h-full rounded-xl border bg-card p-3">
+                  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    {group.category}
+                  </h3>
+                  <div className="flex flex-wrap gap-1">
+                    {group.items.map((skill) => (
+                      <Badge key={skill}>{skill}</Badge>
+                    ))}
+                  </div>
+                </div>
               </BlurFade>
             ))}
           </div>
         </div>
       </section>
+      </div>
 
       <section id="projects" className="scroll-mt-12 space-y-4">
         <SectionHeading

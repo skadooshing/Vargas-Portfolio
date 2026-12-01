@@ -21,23 +21,22 @@ export const DATA = {
   avatarUrl: "/try.jpg",
   resumeUrl: "/Patrick_Vargas_Resume.pdf",
   skills: [
-    "React",
-    "Next.js",
-    "Typescript",
-    "Vue.js",
-    "PHP",
-    "Laravel Framework",
-    "Flutter",
-    "Node.js",
-    "Python",
-    "JavaScript",
-    "MySql",
-    "Docker",
-    "C#",
-    "Java",
-    "Vb.Net",
-    "Wix",
-    "Wordpress",
+    {
+      category: "Frontend",
+      items: ["React", "Next.js", "TypeScript", "JavaScript", "Vue.js"],
+    },
+    {
+      category: "Backend",
+      items: ["PHP", "Laravel", "Node.js", "Python"],
+    },
+    {
+      category: "Mobile & Desktop",
+      items: ["Flutter", "C#", "Java", "VB.NET"],
+    },
+    {
+      category: "Databases, Tools & CMS",
+      items: ["MySQL", "Docker", "WordPress", "Wix"],
+    },
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
@@ -99,7 +98,7 @@ export const DATA = {
       href: "https://codebility.tech",
       badges: [],
       location: "Remote",
-      title: "Admin Intern",
+      title: "IT Admin",
       logoUrl: "/codebility logo.jpg",
       start: "Aug 2025",
       end: "Present",
@@ -277,17 +276,6 @@ export const DATA = {
       image:
         "/cisco.png",
       mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
-      links: [],
-    },
-    {
-      title: "Internship",
-      dates: "Feb 2025 - Jun 2025",
-      location: "Caggay, Tuguegarao City, Cagayan",
-      description:
-        "Completed an internship at PNP Police Regional Office 2 (PRO2), where I contributed to the design and development of E-Sumbong, a web-based public reporting platform. The system streamlines the submission, tracking, and resolution of citizen complaints, enhancing accessibility, operational efficiency, and transparency within the organization.",
-      icon: "public",
-      image:
-        "/pnp.png",
       links: [],
     },
     {
