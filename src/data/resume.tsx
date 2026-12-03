@@ -23,7 +23,7 @@ export const DATA = {
   skills: [
     {
       category: "Frontend",
-      items: ["React", "Next.js", "TypeScript", "JavaScript", "Vue.js"],
+      items: ["React", "Next.js", "TypeScript", "JavaScript", "Vue.js", "Tailwind CSS"],
     },
     {
       category: "Backend",
@@ -35,7 +35,7 @@ export const DATA = {
     },
     {
       category: "Databases, Tools & CMS",
-      items: ["MySQL", "Docker", "WordPress", "Wix"],
+      items: ["MySQL", "Git", "GitHub", "Docker", "WordPress", "Wix"],
     },
   ],
   navbar: [
@@ -264,7 +264,6 @@ export const DATA = {
         "DERMAI is a proposed skincare platform concept that would use 3D modeling and AI image analysis to help detect persistent skin conditions from user-submitted images. It would also include a feature to verify skincare product legitimacy and FDA approval, aiming to promote safe product use. Potential beneficiaries include the Department of Trade and Industry (DTI) and Local Government Units (LGUs), supporting public health and consumer protection efforts.",
       image:
         "/DICT.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
       links: [],
     },
     {
@@ -275,7 +274,6 @@ export const DATA = {
         "Earned a Certificate in JavaScript Essentials, demonstrating proficiency in core programming concepts, syntax, and problem-solving techniques essential for building dynamic and interactive web applications.",
       image:
         "/cisco.png",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2019/mlh-trust-badge-2019-white.svg",
       links: [],
     },
     {
@@ -286,16 +284,6 @@ export const DATA = {
         "Presented DERMAI at the International Convocation Series (ICAST), showcasing its concept as an AI-powered dermatological analysis and product verification platform. The presentation highlighted its potential to assist users in detecting skin conditions through 3D modeling and verifying product authenticity, aligning with global trends in health technology innovation",
       image:
         "/images.jpg",
-      links: [],
-    },
-    {
-      title: "What the Heck is Cloud?",
-      dates: "January 16th, 2024",
-      location: "Carig Sur, Tuguegarao City",
-      description:
-        "Attended the “What the Heck is Cloud?” seminar, which provided an introductory overview of Microsoft Azure and its core services. The session covered fundamental cloud computing concepts, deployment models, and practical applications, offering insights into leveraging Azure for scalable and efficient solutions.",
-      image:
-        "/csu.png",
       links: [],
     },
   ],
