@@ -13,6 +13,21 @@ import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
 
+const ACHIEVEMENT_GROUPS = [
+  {
+    id: "certifications",
+    category: "certification",
+    title: "Certifications & Trainings",
+    subtitle: "Courses and trainings I've completed.",
+  },
+  {
+    id: "hackathons",
+    category: "event",
+    title: "Competitions & Talks",
+    subtitle: "Competitions I've joined and events where I've presented.",
+  },
+] as const;
+
 function SectionHeading({
   title,
   subtitle,
@@ -177,6 +192,7 @@ export default function Page() {
                 title={education.school}
                 subtitle={education.degree}
                 period={`${education.start} - ${education.end}`}
+                awards={"awards" in education ? education.awards : undefined}
               />
             </BlurFade>
           ))}
@@ -251,32 +267,40 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="hackathons" className="scroll-mt-12 space-y-4">
-        <SectionHeading
-          title="Achievements & Trainings"
-          subtitle="Competitions, certifications, and events I've taken part in."
-          delay={BLUR_FADE_DELAY * 18}
-        />
-        <BlurFade delay={BLUR_FADE_DELAY * 19}>
-          <ul className="mb-4 ml-4 max-w-3xl divide-y divide-dashed border-l">
-            {DATA.hackathons.map((item, id) => (
-              <BlurFade
-                key={item.title + item.dates}
-                delay={BLUR_FADE_DELAY * 20 + id * 0.05}
-              >
-                <HackathonCard
-                  title={item.title}
-                  description={item.description}
-                  location={item.location}
-                  dates={item.dates}
-                  image={item.image}
-                  links={item.links}
-                />
-              </BlurFade>
-            ))}
-          </ul>
-        </BlurFade>
-      </section>
+      {ACHIEVEMENT_GROUPS.map((group, groupIndex) => (
+        <section
+          key={group.id}
+          id={group.id}
+          className="scroll-mt-12 space-y-4"
+        >
+          <SectionHeading
+            title={group.title}
+            subtitle={group.subtitle}
+            delay={BLUR_FADE_DELAY * (18 + groupIndex)}
+          />
+          <BlurFade delay={BLUR_FADE_DELAY * (19 + groupIndex)}>
+            <ul className="mb-4 ml-4 max-w-3xl divide-y divide-dashed border-l">
+              {DATA.hackathons
+                .filter((item) => item.category === group.category)
+                .map((item, id) => (
+                  <BlurFade
+                    key={item.title + item.dates}
+                    delay={BLUR_FADE_DELAY * (20 + groupIndex) + id * 0.05}
+                  >
+                    <HackathonCard
+                      title={item.title}
+                      description={item.description}
+                      location={item.location}
+                      dates={item.dates}
+                      image={item.image}
+                      links={item.links}
+                    />
+                  </BlurFade>
+                ))}
+            </ul>
+          </BlurFade>
+        </section>
+      ))}
 
       <section id="contact" className="scroll-mt-12">
         <BlurFade delay={BLUR_FADE_DELAY * 21}>

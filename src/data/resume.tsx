@@ -13,13 +13,13 @@ export const DATA = {
   currently:
     "Building DTI Region 2's InfoHub, a portal for announcements, documents, and hall & vehicle bookings.",
   stats: [
-    { value: "5", label: "Professional roles" },
+    { value: "4", label: "Certifications & trainings" },
     { value: "4", label: "Featured projects" },
     { value: "5", label: "Academic awards" },
-    { value: "Finalist", label: "DICT Hackathon" },
+    { value: "Finalist", label: "DICT Pitching Competition" },
   ],
   summary:
-    "At the end of college, I decided to fully pursue my passion for technology and innovation—venturing into both Virtual Assistance and Software Development. Along the way, I earned Best Capstone, Academic Distinction, Academic Excellence, Leadership Award, and Scholastic Award, became a DICT Hackathon Finalist, and discovered my love for solving real-world problems through code. Today, I’m building a career that blends creativity, technical skill, and a drive to deliver impactful solutions.",
+    "At the end of college, I decided to fully pursue my passion for technology and innovation—venturing into both Virtual Assistance and Software Development. Along the way, I earned Best Capstone, Academic Distinction, Academic Excellence, Leadership Award, and Scholastic Award, became a finalist in the DICT Regional Pitching Competition, and discovered my love for solving real-world problems through code. Today, I’m building a career that blends creativity, technical skill, and a drive to deliver impactful solutions.",
   avatarUrl: "/try.jpg",
   resumeUrl: "/Patrick_Vargas_Resume.pdf",
   skills: [
@@ -149,6 +149,13 @@ export const DATA = {
       school: "Cagayan State University",
       href: "https://csu.edu.ph/",
       degree: "Bachelor of Science in Information Technology Major in Programming",
+      awards: [
+        "Best Capstone",
+        "Academic Distinction",
+        "Academic Excellence",
+        "Leadership Award",
+        "Scholastic Award",
+      ],
       logoUrl: "/csu.png",
       start: "2021",
       end: "2025",
@@ -259,7 +266,28 @@ export const DATA = {
   ],
   hackathons: [
     {
+      title: "Northern Cybersecurity Council Training",
+      category: "certification",
+      dates: "November 23-25, 2026",
+      location: "Northern Cybersecurity Council",
+      description:
+        "Completed a three-day cybersecurity training covering current threats, security best practices, and ways to protect organizational systems and data.",
+      image: "",
+      links: [],
+    },
+    {
+      title: "PHP Web Development Training",
+      category: "certification",
+      dates: "April 20-23, 2026",
+      location: "Department of Information and Communications Technology (DICT)",
+      description:
+        "Completed a four-day PHP web development training by DICT, strengthening server-side programming skills for building dynamic, database-driven web applications.",
+      image: "/DICT.png",
+      links: [],
+    },
+    {
       title: "DICT Regional Pitching Competition",
+      category: "event",
       dates: "December 12, 2025",
       location: "Tuguegarao City, Cagayan",
       description:
@@ -270,6 +298,7 @@ export const DATA = {
     },
     {
       title: "JavaScript Essentials",
+      category: "certification",
       dates: "August 04, 2025",
       location: "Tuguegarao City, Cagayan",
       description:
@@ -279,7 +308,18 @@ export const DATA = {
       links: [],
     },
     {
+      title: "SPARK Training",
+      category: "certification",
+      dates: "July 28 - August 1, 2025",
+      location: "Department of Information and Communications Technology (DICT)",
+      description:
+        "Completed DICT's five-day SPARK training program.",
+      image: "/DICT.png",
+      links: [],
+    },
+    {
       title: "International Convocation Series on Applied Science and Technology",
+      category: "event",
       dates: "December 12th-13th, 2024",
       location: "Carig Sur, Tuguegarao City",
       description:

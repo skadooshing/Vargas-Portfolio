@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { ChevronRightIcon } from "lucide-react";
+import { AwardIcon, ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
@@ -18,6 +18,7 @@ interface ResumeCardProps {
   badges?: readonly string[];
   period: string;
   description?: string;
+  awards?: readonly string[];
 }
 export const ResumeCard = ({
   logoUrl,
@@ -28,6 +29,7 @@ export const ResumeCard = ({
   badges,
   period,
   description,
+  awards,
 }: ResumeCardProps) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
 
@@ -85,6 +87,21 @@ export const ResumeCard = ({
               </div>
             </div>
             {subtitle && <div className="font-sans text-xs">{subtitle}</div>}
+            {awards && awards.length > 0 && (
+              <ul aria-label="Awards" className="flex flex-wrap gap-1 pt-2">
+                {awards.map((award) => (
+                  <li key={award}>
+                    <Badge
+                      variant="outline"
+                      className="gap-1 text-[10px] font-medium"
+                    >
+                      <AwardIcon className="size-3 text-amber-500" />
+                      {award}
+                    </Badge>
+                  </li>
+                ))}
+              </ul>
+            )}
           </CardHeader>
           {description && (
             <motion.div
