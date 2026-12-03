@@ -10,6 +10,8 @@ export const DATA = {
   headline: "Full-Stack Developer & IT Officer",
   description:
     "Software developer based in Tuguegarao City, building practical web and mobile solutions for government and businesses.",
+  currently:
+    "Building DTI Region 2's InfoHub, a portal for announcements, documents, and hall & vehicle bookings.",
   stats: [
     { value: "5", label: "Professional roles" },
     { value: "4", label: "Featured projects" },
