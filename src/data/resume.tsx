@@ -186,7 +186,13 @@ export const DATA = {
         "PostgreSQL",
         "Vercel",
       ],
-      links: [],
+      links: [
+         {
+          type: "Source",
+          href: "https://dtir2infohub.vercel.app/",
+          icon: <Icons.github className="size-3" />,
+        }
+      ],
       image: "/infohub.png",
       video: "",
     },
@@ -243,23 +249,32 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Chatbot Integration",
-      href: "https://www.facebook.com/profile.php?id=61573191396209",
-      dates: "Feb 2025 - Jun 2025",
+      title: "Pulse by PV – Browser Drum Machine & Bass Synth",
+      href: "https://skadooshing.github.io/Pulse-by-PV/",
+      dates: "Dec 2026",
       active: true,
       description:
-        "The E-Sumbong Chatbot enables real-time, automated assistance for users, guiding them through the complaint submission process, answering frequently asked questions, and providing status updates on reported cases. This feature enhances accessibility, responsiveness, and user engagement by allowing citizens to interact with the system through a conversational interface—available 24/7.",
+        "A drum machine and bass synth that runs in the browser, with every sound synthesized live using the Web Audio API: no samples, frameworks, or build step. Features 8 drum voices, a bass piano roll locked to a scale, 4 chainable pattern banks, WAV export, and shareable songs stored in the link.",
       technologies: [
-        "API Integration",
+        "JavaScript",
+        "Web Audio API",
+        "Canvas",
+        "HTML",
+        "CSS",
       ],
       links: [
         {
-          type: "Facebook Page",
-          href: "https://www.facebook.com/profile.php?id=61573191396209",
+          type: "Live Demo",
+          href: "https://skadooshing.github.io/Pulse-by-PV/",
           icon: <Icons.globe className="size-3" />,
         },
+        {
+          type: "Source",
+          href: "https://github.com/skadooshing/Pulse-by-PV",
+          icon: <Icons.github className="size-3" />,
+        },
       ],
-      image: "/chatbot.png",
+      image: "/pulse.png",
       video: "",
     },
     {
