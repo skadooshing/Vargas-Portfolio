@@ -27,6 +27,23 @@ interface Props {
   className?: string;
 }
 
+function MediaWrapper({
+  href,
+  className,
+  children,
+}: {
+  href?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  if (!href) return <div className={className}>{children}</div>;
+  return (
+    <Link href={href} target="_blank" className={className}>
+      {children}
+    </Link>
+  );
+}
+
 export function ProjectCard({
   title,
   href,
@@ -47,11 +64,11 @@ export function ProjectCard({
         className
       )}
     >
-      <Link
-        href={href || "#"}
-        target="_blank"
+      <MediaWrapper
+        href={href}
         className={cn(
-          "block cursor-pointer overflow-hidden",
+          "block overflow-hidden",
+          href && "cursor-pointer",
           featured && "md:w-1/2 md:shrink-0"
         )}
       >
@@ -80,7 +97,7 @@ export function ProjectCard({
             )}
           />
         )}
-      </Link>
+      </MediaWrapper>
       <div className="flex flex-1 flex-col">
         <CardHeader className={cn("px-3", featured && "md:px-5 md:pt-5")}>
           <div className="space-y-1">

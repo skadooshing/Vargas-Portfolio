@@ -14,7 +14,7 @@ export const DATA = {
     "Building DTI Region 2's InfoHub, a portal for announcements, documents, and hall & vehicle bookings.",
   stats: [
     { value: "4", label: "Certifications & trainings" },
-    { value: "4", label: "Featured projects" },
+    { value: "5", label: "Projects" },
     { value: "5", label: "Academic awards" },
     { value: "Finalist", label: "DICT Pitching Competition" },
   ],
@@ -37,7 +37,7 @@ export const DATA = {
     },
     {
       category: "Databases, Tools & CMS",
-      items: ["MySQL", "Git", "GitHub", "Docker", "WordPress", "Wix"],
+      items: ["MySQL", "PostgreSQL", "Supabase", "Git", "GitHub", "Docker", "WordPress", "Wix"],
     },
   ],
   navbar: [
@@ -171,6 +171,26 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "DTIR2 InfoHub – Regional Information & Services Portal",
+      href: "",
+      dates: "Sep 2026 - Present",
+      active: true,
+      featured: true,
+      description:
+        "The official information hub and internal services portal for DTI Region 2, co-developed with a teammate. The public site publishes announcements, activities, news, press releases, and downloadable documents. Personnel sign in to book halls with live availability, request drivers, file IT service tickets, and request IT equipment, while admins manage content and approve requests from a role-based admin panel with per-person accounts.",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Vercel",
+      ],
+      links: [],
+      image: "/infohub.png",
+      video: "",
+    },
+    {
       title: "Asset Tracking and Management System for Property, Plant & Equipment",
       href: "https://github.com/skadooshing/Development-of-Asset-Tracking-Management-of-Property-Plant-and-Equipment",
       dates: "Nov 2024 - Jan 2025",
@@ -243,14 +263,18 @@ export const DATA = {
       video: "",
     },
     {
-      title: "E-Commerce Mobile App",
-      href: "https://github.com/skadooshing/E-Commerce-Mobile-App",
-      dates: "Mar 2023 - Apr 2023",
+      title: "ByteWave – Shopping Mobile App",
+      href: "https://www.figma.com/design/0Te0yFoysFAyb9Joe8kxwQ/New_ByteWave?node-id=0-1&t=zkbshsrgU607zVfS-1",
+      dates: "Design Mar 2023 · App Dec 2026",
       active: true,
       description:
-        "Designed a modern, user-friendly mobile application that delivers a seamless online shopping experience. This app enables customers to browse products, add items to their cart, make secure payments, and track orders directly from their smartphones. With personalized recommendations, real-time notifications, and an intuitive interface, it boosts convenience, accessibility, and customer engagement for online businesses.",
+        "An Android shopping app for ByteWave Technologies that I designed in Figma, then built in Flutter. Users can sign up and log in, browse products by category, view product details, manage a cart, edit their profile and photo, and send suggestions. Includes onboarding screens, a team page, and layouts tested on small screens and large text sizes.",
       technologies: [
+        "Flutter",
+        "Dart",
+        "Android",
         "Figma",
+        "UI/UX Design",
       ],
       links: [
         {
