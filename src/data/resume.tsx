@@ -103,7 +103,7 @@ export const DATA = {
       title: "IT Admin",
       logoUrl: "/codebility logo.jpg",
       start: "Aug 2025",
-      end: "Present",
+      end: "November 2025",
       description:
         "Handle IT administration for Codebility's remote team: maintain internal systems, databases, and records, keep documentation up to date, prepare reports that leadership uses for decisions, and coordinate schedules and correspondence across distributed teams.",
     },
