@@ -11,7 +11,7 @@ export const DATA = {
   description:
     "Software developer based in Tuguegarao City, building practical web and mobile solutions for government and businesses.",
   currently:
-    "Building DTI Region 2's InfoHub, a portal for announcements, documents, and hall & vehicle bookings.",
+    "Rebuilding E-Sumbong as a Flutter app on Supabase, with a Next.js dashboard for officers.",
   stats: [
     { value: "4", label: "Certifications & trainings" },
     { value: "5", label: "Projects" },
@@ -93,7 +93,7 @@ export const DATA = {
       start: "Oct 2025",
       end: "Present",
       description:
-        "Facilitates full liquidation of cash advances within prescribed time. Monitors fund liquidation and submit monthly report. Maintains proper procurement and financial records. Ensures uninterrupted provision of support services to PBIDC and NICC. Performs IT-related functions and submits monthly report based on the Key Performance Indicators set by DTI",
+        "Co-developed and launched DTIR2 InfoHub, the region's information and internal services portal for announcements, documents, hall and driver bookings, and IT requests. Facilitates full liquidation of cash advances within prescribed time. Monitors fund liquidation and submit monthly report. Maintains proper procurement and financial records. Ensures uninterrupted provision of support services to PBIDC and NICC. Performs IT-related functions and submits monthly report based on the Key Performance Indicators set by DTI",
     },
     {
       company: "Codebility",
@@ -172,12 +172,12 @@ export const DATA = {
   projects: [
     {
       title: "DTIR2 InfoHub – Regional Information & Services Portal",
-      href: "",
-      dates: "Sep 2026 - Present",
+      href: "https://dtir2infohub.vercel.app/",
+      dates: "Sep 2026 - Dec 2026",
       active: true,
       featured: true,
       description:
-        "The official information hub and internal services portal for DTI Region 2, co-developed with a teammate. The public site publishes announcements, activities, news, press releases, and downloadable documents. Personnel sign in to book halls with live availability, request drivers, file IT service tickets, and request IT equipment, while admins manage content and approve requests from a role-based admin panel with per-person accounts.",
+        "The official information hub and internal services portal for DTI Region 2, co-developed with a teammate and now live. The public site publishes announcements, a calendar of activities, press releases, downloadable documents, and an office directory, with site-wide search and accessibility options like text size and high contrast. Personnel sign in to book halls with live availability, request drivers, file IT service tickets, request IT equipment, and track their requests. Admins manage content and approve requests from a role-based admin panel with per-person accounts, and the database blocks double-booked halls.",
       technologies: [
         "Next.js",
         "React",
@@ -187,11 +187,11 @@ export const DATA = {
         "Vercel",
       ],
       links: [
-         {
-          type: "Source",
+        {
+          type: "Live Site",
           href: "https://dtir2infohub.vercel.app/",
-          icon: <Icons.github className="size-3" />,
-        }
+          icon: <Icons.globe className="size-3" />,
+        },
       ],
       image: "/infohub.png",
       video: "",
