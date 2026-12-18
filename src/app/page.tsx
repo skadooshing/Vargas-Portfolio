@@ -1,3 +1,4 @@
+import { AskAI } from "@/components/ask-ai";
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
@@ -301,6 +302,12 @@ export default function Page() {
           </BlurFade>
         </section>
       ))}
+
+      <section id="ask" className="scroll-mt-12">
+        <BlurFade delay={BLUR_FADE_DELAY * 21}>
+          <AskAI firstName={DATA.name.split(" ")[0]} />
+        </BlurFade>
+      </section>
 
       <section id="contact" className="scroll-mt-12">
         <BlurFade delay={BLUR_FADE_DELAY * 21}>
