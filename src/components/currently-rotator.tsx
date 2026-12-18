@@ -1,29 +1,77 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import React from "react";
 
-const INTERVAL_MS = 4500;
+const TYPE_MS = 35; // per character while typing
+const DELETE_MS = 15; // per character while deleting
+const HOLD_MS = 2500; // how long a finished line stays up
+const GAP_MS = 300; // pause on the empty line before typing the next one
+const REDUCED_MOTION_MS = 5000; // switch interval with animations off
+
+type Phase = "typing" | "holding" | "deleting";
 
 /**
- * The hero's "Currently:" line. Cycles through several items, pausing while
- * hovered or focused. All items are stacked in one grid cell so the box
- * keeps the height of the longest one and the page never jumps.
+ * The hero's "Currently:" line. Types each item out, holds it, deletes it,
+ * then types the next. Pauses while hovered or focused. All items are
+ * stacked invisibly in one grid cell so the box keeps the height of the
+ * longest item and the page never jumps.
  */
 export function CurrentlyRotator({ items }: { items: readonly string[] }) {
-  const [index, setIndex] = React.useState(0);
-  const [paused, setPaused] = React.useState(false);
   const reduceMotion = useReducedMotion();
+  const [index, setIndex] = React.useState(0);
+  const [chars, setChars] = React.useState(0);
+  const [phase, setPhase] = React.useState<Phase>("typing");
+  const [paused, setPaused] = React.useState(false);
+
+  const text = items[index] ?? "";
 
   React.useEffect(() => {
-    if (paused || items.length < 2) return;
-    const id = window.setInterval(
-      () => setIndex((i) => (i + 1) % items.length),
-      INTERVAL_MS
-    );
-    return () => window.clearInterval(id);
-  }, [paused, items.length]);
+    if (paused || items.length === 0) return;
+
+    // With animations turned off: show whole lines and swap them.
+    if (reduceMotion) {
+      if (items.length < 2) return;
+      const id = window.setTimeout(
+        () => setIndex((i) => (i + 1) % items.length),
+        REDUCED_MOTION_MS
+      );
+      return () => window.clearTimeout(id);
+    }
+
+    let delay: number;
+    let step: () => void;
+
+    if (phase === "typing") {
+      if (chars < text.length) {
+        delay = TYPE_MS;
+        step = () => setChars((c) => c + 1);
+      } else {
+        delay = 0;
+        step = () => setPhase("holding");
+      }
+    } else if (phase === "holding") {
+      if (items.length < 2) return; // a single item just stays up
+      delay = HOLD_MS;
+      step = () => setPhase("deleting");
+    } else if (chars > 0) {
+      delay = DELETE_MS;
+      step = () => setChars((c) => c - 1);
+    } else {
+      delay = GAP_MS;
+      step = () => {
+        setIndex((i) => (i + 1) % items.length);
+        setPhase("typing");
+      };
+    }
+
+    const id = window.setTimeout(step, delay);
+    return () => window.clearTimeout(id);
+  }, [paused, reduceMotion, phase, chars, text.length, items.length]);
+
+  const shown = reduceMotion ? text : text.slice(0, chars);
+  const cursorSolid = phase !== "holding";
 
   return (
     <div
@@ -40,7 +88,7 @@ export function CurrentlyRotator({ items }: { items: readonly string[] }) {
 
       <div className="min-w-0 flex-1">
         <span className="font-semibold">Currently:</span>{" "}
-        {/* Screen readers get every item once, instead of hearing the rotation. */}
+        {/* Screen readers get every item once, instead of each keystroke. */}
         <span className="sr-only">{items.join(" ")}</span>
 
         <span className="grid text-muted-foreground" aria-hidden>
@@ -48,41 +96,21 @@ export function CurrentlyRotator({ items }: { items: readonly string[] }) {
           {items.map((item) => (
             <span key={item} className="invisible [grid-area:1/1]">
               {item}
+              <span className="ml-0.5 inline-block w-[2px]" />
             </span>
           ))}
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={index}
-              className="[grid-area:1/1]"
-              initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-            >
-              {items[index]}
-            </motion.span>
-          </AnimatePresence>
-        </span>
-
-        {items.length > 1 && (
-          <div className="mt-1.5 flex gap-1.5">
-            {items.map((item, i) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Show item ${i + 1} of ${items.length}`}
-                aria-current={i === index}
+          <span className="[grid-area:1/1]">
+            {shown}
+            {!reduceMotion && (
+              <span
                 className={cn(
-                  "h-1.5 rounded-full transition-all",
-                  i === index
-                    ? "w-4 bg-emerald-500"
-                    : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/60"
+                  "ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.2em] bg-emerald-500",
+                  !cursorSolid && "animate-[caret-blink_1s_steps(1)_infinite]"
                 )}
               />
-            ))}
-          </div>
-        )}
+            )}
+          </span>
+        </span>
       </div>
     </div>
   );
