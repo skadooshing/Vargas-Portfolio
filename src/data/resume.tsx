@@ -105,7 +105,7 @@ export const DATA = {
       start: "Aug 2025",
       end: "Present",
       description:
-        "Managed and maintained administrative systems, ensuring smooth daily operations through efficient scheduling, documentation, and correspondence handling. Oversaw database management and record-keeping for accuracy and compliance, streamlined reporting processes for quick decision-making, and coordinated with teams to support organizational goals and improve overall productivity",
+        "Handle IT administration for Codebility's remote team: maintain internal systems, databases, and records, keep documentation up to date, prepare reports that leadership uses for decisions, and coordinate schedules and correspondence across distributed teams.",
     },
     {
       company: "Philippine National Police PRO 2",
@@ -117,7 +117,7 @@ export const DATA = {
       start: "Feb 2025",
       end: "Jun 2025",
       description:
-        "Implemented and designed a mobile application and implemented an admin dashboard for real-time monitoring of reports, with functionality for generating and printing summaries and managed comprehensive database operations, ensuring data integrity and efficient information retrieval.",
+        "Built E-Sumbong, PRO 2's citizen crime-reporting system. Developed the mobile app where citizens file reports with photos and GPS location and get the nearest police station's hotline, and the admin dashboard officers use to monitor incoming reports and generate and print summaries. Designed and managed the MySQL database behind both.",
     },
     {
       company: "Wix",
@@ -202,7 +202,7 @@ export const DATA = {
       dates: "Nov 2024 - Jan 2025",
       active: true,
       description:
-        "This project is a VB.NET-based asset tracking and management system designed to help organizations efficiently monitor, record, and maintain their Property, Plant, and Equipment (PPE). It enables accurate tracking of assets across departments, improves accountability, and minimizes asset misplacement or loss.",
+        "A VB.NET desktop system for tracking an organization's Property, Plant & Equipment. It records each asset's serial number, location, condition, purchase date, and warranty; handles employee asset requests and approvals; and logs check-outs and returns with expected return dates and the item's condition on return, so every asset has an accountable owner.",
       technologies: [
         "Vb.Net",
         "MVC Architecture",
@@ -227,7 +227,7 @@ export const DATA = {
       active: true,
       featured: true,
       description:
-        "E-Sumbong is a web-based complaint and incident reporting platform that allows citizens to securely report concerns, violations, or incidents to the appropriate authorities. It aims to streamline the reporting process, ensure faster response times, and promote transparency between the public and governing bodies.",
+        "A crime and incident reporting system built for PNP Police Regional Office 2. Citizens use the mobile app to file reports with photos and their GPS location, find the nearest police station and its hotline, and get push notifications as their report is handled. Officers monitor reports and print summaries from a web dashboard. Now being rebuilt in Flutter on Supabase.",
       technologies: [
         "Next.js",
         "Ionic Angular",
@@ -236,7 +236,8 @@ export const DATA = {
         "Bootstrap",
         "PHP",
         "Laravel",
-        "API Integration",
+        "Capacitor",
+        "Google Maps",
       ],
       links: [
         {
@@ -292,6 +293,11 @@ export const DATA = {
         "UI/UX Design",
       ],
       links: [
+        {
+          type: "Source",
+          href: "https://github.com/skadooshing/bytewave",
+          icon: <Icons.github className="size-3" />,
+        },
         {
           type: "Figma Design",
           href: "https://www.figma.com/design/0Te0yFoysFAyb9Joe8kxwQ/New_ByteWave?node-id=0-1&t=zkbshsrgU607zVfS-1",
