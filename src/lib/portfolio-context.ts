@@ -12,7 +12,7 @@ export function buildPortfolioContext(): string {
   lines.push(`Headline: ${DATA.headline}`);
   lines.push(`Location: ${DATA.location}`);
   lines.push(`About: ${DATA.description}`);
-  lines.push(`Currently: ${DATA.currently}`);
+  lines.push(`Currently: ${DATA.currently.join(" ")}`);
   lines.push(`Summary: ${DATA.summary}`);
   lines.push(`Email: ${DATA.contact.email}`);
   lines.push(`LinkedIn: ${DATA.contact.social.LinkedIn.url}`);

@@ -10,8 +10,12 @@ export const DATA = {
   headline: "Full-Stack Developer & IT Officer",
   description:
     "Software developer based in Tuguegarao City, building practical web and mobile solutions for government and businesses.",
-  currently:
+  // Shown one at a time in the hero, rotating every few seconds.
+  currently: [
     "Rebuilding E-Sumbong as a Flutter app on Supabase, with a Next.js dashboard for officers.",
+    "Working as IT Officer at DTI Region 2 and keeping the DTIR2 InfoHub running.",
+    "Exploring AI: this site has a Gemini-powered assistant you can ask about my work.",
+  ],
   stats: [
     { value: "4", label: "Certifications & trainings" },
     { value: "5", label: "Projects" },

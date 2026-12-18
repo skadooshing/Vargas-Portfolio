@@ -1,4 +1,5 @@
 import { AskAI } from "@/components/ask-ai";
+import { CurrentlyRotator } from "@/components/currently-rotator";
 import { HackathonCard } from "@/components/hackathon-card";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
@@ -80,16 +81,7 @@ export default function Page() {
               text={DATA.description}
             />
             <BlurFade delay={BLUR_FADE_DELAY * 4}>
-              <div className="inline-flex max-w-[600px] items-start gap-2 rounded-lg border bg-card px-3 py-2 text-sm">
-                <span className="relative mt-1.5 flex size-2 shrink-0">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75 motion-reduce:hidden" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-                </span>
-                <span>
-                  <span className="font-semibold">Currently:</span>{" "}
-                  <span className="text-muted-foreground">{DATA.currently}</span>
-                </span>
-              </div>
+              <CurrentlyRotator items={DATA.currently} />
             </BlurFade>
             <BlurFade delay={BLUR_FADE_DELAY * 4}>
               <Link
