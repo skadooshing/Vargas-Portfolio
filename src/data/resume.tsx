@@ -113,18 +113,6 @@ export const DATA = {
       href: "https://www.dti.gov.ph/",
       badges: [],
       location: "Regional Government Center, Carig Sur 3500 Tuguegarao City, Philippines",
-      title: "Multimedia Artist",
-      logoUrl: "/dti-new.png",
-      start: "Jan 2026",
-      end: "Present",
-      description:
-        "Create and edit videos, graphics, and digital materials for DTI Region 2's communications and events. Work with internal teams on creative materials for digital platforms, presentations, and promotional campaigns.",
-    },
-    {
-      company: "Department of Trade and Industry",
-      href: "https://www.dti.gov.ph/",
-      badges: [],
-      location: "Regional Government Center, Carig Sur 3500 Tuguegarao City, Philippines",
       title: "IT Officer & PBIDC Admin",
       logoUrl: "/dti-new.png",
       start: "Oct 2025",
@@ -407,6 +395,57 @@ export const DATA = {
       ],
       image: "/pulse.png",
       video: "",
+      caseStudy: {
+        slug: "pulse",
+        role: "Solo developer",
+        client: "Personal project",
+        status: "Live",
+        summary:
+          "A drum machine and bass synth that runs in the browser. Every sound is generated live with code, with no audio files, frameworks, or build step.",
+        sections: [
+          {
+            heading: "Why I built it",
+            paragraphs: [
+              "I wanted to see how far plain JavaScript and the browser's built-in audio engine could go. The rule was no samples and no libraries: every kick, snare, and bass note had to be built from oscillators, noise, and filters.",
+            ],
+          },
+          {
+            heading: "What it does",
+            bullets: [
+              "8 drum voices on a 16-step grid: kick, snare, clap, closed and open hats (a closed hat cuts off the open one, like a real kit), tom, cowbell, and a laser zap.",
+              "A bass synth with a piano roll locked to a minor pentatonic scale in any of 12 keys, so every note fits.",
+              "4 pattern banks that can be chained into a song. Switching patterns mid-playback waits for the end of the bar so the beat never stumbles.",
+              "Export to WAV, rendered faster than real time.",
+              "Songs are saved in the link itself, so sharing the URL shares the exact beat.",
+              "Presets (House, Boom Bap, Trap, Breakbeat, Electro), a randomizer that knows where downbeats and backbeats go, a live spectrum visualizer, keyboard shortcuts, and screen-reader labels.",
+            ],
+          },
+          {
+            heading: "How the sounds are made",
+            bullets: [
+              "Kick: a sine wave that drops in pitch from 160 Hz to 42 Hz as it fades.",
+              "Snare: a burst of filtered noise plus a short tone for the body.",
+              "Clap: noise retriggered three times within 22 ms, the way several hands never clap at exactly the same moment.",
+              "Cowbell: two square waves at 540 Hz and 800 Hz through a band-pass filter, the recipe of classic drum machines.",
+              "Bass: a sawtooth through a resonant filter that sweeps down, with a sine underneath for weight.",
+            ],
+          },
+          {
+            heading: "Hard parts",
+            bullets: [
+              "Steady timing. JavaScript timers drift when the page is busy, so a lookahead scheduler books each note ahead of time on the audio hardware's own clock.",
+              "Export that sounds exactly like playback. The same sound engine runs on an offline audio context that renders the whole song at once, and I wrote the WAV file encoder by hand.",
+              "Fitting a whole song in a URL. Each drum track's 16 steps pack into 4 hex characters and each bass step into one, so all four patterns plus tempo, swing, and key fit in a short link.",
+            ],
+          },
+          {
+            heading: "Result",
+            paragraphs: [
+              "About 960 lines of plain JavaScript that run in any modern browser with nothing to install. Open the live demo, press Space, and it plays.",
+            ],
+          },
+        ],
+      },
     },
     {
       title: "ByteWave – Shopping Mobile App",

@@ -40,10 +40,25 @@ export function generateMetadata({
   const found = findCaseStudy(params.slug);
   if (!found) return {};
   const { project, study } = found;
+  const title = `${project.title.split(" – ")[0]} case study`;
+  const url = `/projects/${study.slug}`;
   return {
-    title: `${project.title.split(" – ")[0]} case study`,
+    title,
     description: study.summary,
-    alternates: { canonical: `/projects/${study.slug}` },
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${title} | ${DATA.name}`,
+      description: study.summary,
+      url,
+      siteName: DATA.name,
+      locale: "en_US",
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${DATA.name}`,
+      description: study.summary,
+    },
   };
 }
 
