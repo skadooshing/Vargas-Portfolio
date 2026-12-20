@@ -9,11 +9,20 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
-import { FileTextIcon, MailIcon, MapPinIcon } from "lucide-react";
+import {
+  ClapperboardIcon,
+  FileTextIcon,
+  GlobeIcon,
+  MailIcon,
+  MapPinIcon,
+  SmartphoneIcon,
+} from "lucide-react";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
+
+const SERVICE_ICONS = [GlobeIcon, SmartphoneIcon, ClapperboardIcon];
 
 const ACHIEVEMENT_GROUPS = [
   {
@@ -80,6 +89,20 @@ export default function Page() {
               className="max-w-[600px] text-muted-foreground md:text-lg"
               text={DATA.description}
             />
+            {DATA.availability && (
+              <BlurFade delay={BLUR_FADE_DELAY * 3}>
+                <a
+                  href="#services"
+                  className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:text-emerald-400"
+                >
+                  <span className="relative flex size-2">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75 motion-reduce:animate-none" />
+                    <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                  </span>
+                  {DATA.availability}
+                </a>
+              </BlurFade>
+            )}
             <BlurFade delay={BLUR_FADE_DELAY * 4}>
               <CurrentlyRotator items={DATA.currently} />
             </BlurFade>
@@ -146,12 +169,59 @@ export default function Page() {
         </BlurFade>
       </section>
 
+      <section id="services" className="scroll-mt-12 space-y-4">
+        <SectionHeading
+          title="What I Can Do for You"
+          subtitle="Available for part-time roles and freelance projects, remote or in Tuguegarao City."
+          delay={BLUR_FADE_DELAY * 8}
+        />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {DATA.services.map((service, id) => {
+            const Icon = SERVICE_ICONS[id % SERVICE_ICONS.length];
+            return (
+              <BlurFade
+                key={service.title}
+                delay={BLUR_FADE_DELAY * 8 + id * 0.05}
+              >
+                <div className="flex h-full flex-col gap-2 rounded-xl border bg-card p-4">
+                  <Icon className="size-5 text-muted-foreground" aria-hidden />
+                  <h3 className="font-semibold">{service.title}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {service.description}
+                  </p>
+                  <div className="mt-auto flex flex-wrap gap-1 pt-1">
+                    {service.tools.map((tool) => (
+                      <Badge
+                        key={tool}
+                        variant="secondary"
+                        className="px-1.5 py-0 text-[10px]"
+                      >
+                        {tool}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </BlurFade>
+            );
+          })}
+        </div>
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <a
+            href={`mailto:${DATA.contact.email}?subject=Project%20inquiry`}
+            className={buttonVariants({ size: "sm" })}
+          >
+            <MailIcon className="mr-2 size-4" />
+            Tell me about your project
+          </a>
+        </BlurFade>
+      </section>
+
       <section id="work" className="scroll-mt-12">
         <div className="flex min-h-0 flex-col gap-y-3">
           <SectionHeading title="Experience" delay={BLUR_FADE_DELAY * 9} />
           {DATA.work.map((work, id) => (
             <BlurFade
-              key={work.company}
+              key={work.company + work.title}
               delay={BLUR_FADE_DELAY * 10 + id * 0.05}
             >
               <ResumeCard
@@ -175,7 +245,7 @@ export default function Page() {
           <SectionHeading title="Education" delay={BLUR_FADE_DELAY * 11} />
           {DATA.education.map((education, id) => (
             <BlurFade
-              key={education.school}
+              key={education.school + education.degree}
               delay={BLUR_FADE_DELAY * 12 + id * 0.05}
             >
               <ResumeCard
@@ -236,6 +306,11 @@ export default function Page() {
               image={project.image}
               video={project.video}
               links={project.links}
+                caseStudyHref={
+                  "caseStudy" in project
+                    ? `/projects/${project.caseStudy.slug}`
+                    : undefined
+                }
             />
           </BlurFade>
         ))}
@@ -254,6 +329,11 @@ export default function Page() {
                 image={project.image}
                 video={project.video}
                 links={project.links}
+                caseStudyHref={
+                  "caseStudy" in project
+                    ? `/projects/${project.caseStudy.slug}`
+                    : undefined
+                }
               />
             </BlurFade>
           ))}

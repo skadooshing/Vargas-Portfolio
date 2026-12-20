@@ -20,6 +20,13 @@ export function buildPortfolioContext(): string {
   lines.push(`Website: ${DATA.url}`);
   lines.push(`Resume (PDF): ${new URL(DATA.resumeUrl, DATA.url).toString()}`);
 
+  if (DATA.availability) lines.push(`Availability: ${DATA.availability}`);
+
+  lines.push("", "## Services offered");
+  for (const service of DATA.services) {
+    lines.push(`- ${service.title}: ${service.description}`);
+  }
+
   lines.push("", "## Skills");
   for (const group of DATA.skills) {
     lines.push(`- ${group.category}: ${group.items.join(", ")}`);
@@ -47,6 +54,19 @@ export function buildPortfolioContext(): string {
     lines.push(
       `- ${project.title} (${project.dates}). ${project.description} Technologies: ${project.technologies.join(", ")}.${links ? ` Links: ${links}.` : ""}`
     );
+    if ("caseStudy" in project) {
+      const study = project.caseStudy;
+      lines.push(
+        `  Case study (${new URL(`/projects/${study.slug}`, DATA.url).toString()}): role ${study.role}, for ${study.client}, status ${study.status}.`
+      );
+      for (const section of study.sections) {
+        const parts = [
+          ...("paragraphs" in section ? section.paragraphs : []),
+          ...("bullets" in section ? section.bullets : []),
+        ];
+        lines.push(`  ${section.heading}: ${parts.join(" ")}`);
+      }
+    }
   }
 
   lines.push("", "## Certifications, trainings, competitions and talks");

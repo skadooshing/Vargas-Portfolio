@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -24,6 +25,7 @@ interface Props {
     href: string;
   }[];
   featured?: boolean;
+  caseStudyHref?: string;
   className?: string;
 }
 
@@ -54,6 +56,7 @@ export function ProjectCard({
   video,
   links,
   featured = false,
+  caseStudyHref,
   className,
 }: Props) {
   return (
@@ -142,7 +145,21 @@ export function ProjectCard({
             </div>
           )}
         </CardContent>
-        <CardFooter className={cn("px-3 pb-3", featured && "md:px-5 md:pb-5")}>
+        <CardFooter
+          className={cn(
+            "flex-col items-start gap-3 px-3 pb-3",
+            featured && "md:px-5 md:pb-5"
+          )}
+        >
+          {caseStudyHref && (
+            <Link
+              href={caseStudyHref}
+              className="group inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
+            >
+              Read the case study
+              <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          )}
           {links && links.length > 0 && (
             <div className="flex flex-row flex-wrap items-start gap-1">
               {links.map((link, idx) => (

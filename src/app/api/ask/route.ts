@@ -5,17 +5,14 @@ import { ApiError, GoogleGenAI } from "@google/genai";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Gemini 3.5 Flash-Lite: Google's fast, low-cost model for new projects.
-// Override with the GEMINI_MODEL environment variable if needed.
+//GEMINI MODEL ONKY
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 const MAX_QUESTION_CHARS = 500;
 const MAX_HISTORY_TURNS = 6;
 const MAX_TURN_CHARS = 1500;
 
-// Best-effort limit per visitor: each server instance keeps its own count,
-// so this slows down spam rather than guaranteeing an exact cap. Google's
-// own free-tier limits are the hard stop.
+// Best-effort limit per visitor: each server instance keeps its own count
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 20;
 const requestLog = new Map<string, number[]>();

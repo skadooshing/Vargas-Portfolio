@@ -10,7 +10,6 @@ export const DATA = {
   headline: "Full-Stack Developer & IT Officer",
   description:
     "Software developer based in Tuguegarao City, building practical web and mobile solutions for government and businesses.",
-  // Shown one at a time in the hero, rotating every few seconds.
   currently: [
     "Rebuilding E-Sumbong as a Flutter app on Supabase, with a Next.js dashboard for officers.",
     "Working as IT Officer at DTI Region 2 and keeping the DTIR2 InfoHub running.",
@@ -22,8 +21,30 @@ export const DATA = {
     { value: "5", label: "Academic awards" },
     { value: "Finalist", label: "DICT Pitching Competition" },
   ],
+  // Shown as a badge in the hero. Set to "" to hide it.
+  availability: "Open to part-time & freelance work",
+  services: [
+    {
+      title: "Web apps",
+      description:
+        "Portals, dashboards, booking and request systems with logins and admin panels, built on Next.js and Supabase and deployed to Vercel.",
+      tools: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+    },
+    {
+      title: "Mobile apps",
+      description:
+        "Android apps in Flutter, from Figma screens to a working app with sign-in, photo uploads, maps, and a cloud backend.",
+      tools: ["Flutter", "Dart", "Supabase", "Figma"],
+    },
+    {
+      title: "Design & video",
+      description:
+        "Videos, graphics, and presentation materials for events and social media, plus UI design in Figma.",
+      tools: ["Video editing", "Graphic design", "Figma"],
+    },
+  ],
   summary:
-    "At the end of college, I decided to fully pursue my passion for technology and innovation—venturing into both Virtual Assistance and Software Development. Along the way, I earned Best Capstone, Academic Distinction, Academic Excellence, Leadership Award, and Scholastic Award, became a finalist in the DICT Regional Pitching Competition, and discovered my love for solving real-world problems through code. Today, I’m building a career that blends creativity, technical skill, and a drive to deliver impactful solutions.",
+    "I'm an IT graduate from Cagayan State University (Best Capstone, Academic Distinction, Academic Excellence, Leadership Award, Scholastic Award) and a finalist in the DICT Regional Pitching Competition. I build web and mobile systems that real offices use: DTI Region 2's InfoHub portal and PNP PRO 2's E-Sumbong crime-reporting app. I also make videos and graphics as DTI Region 2's Multimedia Artist, so I can handle both the build and the visuals. I'm currently taking my Master of Science in Information Technology (MSIT).",
   avatarUrl: "/try.jpg",
   resumeUrl: "/Patrick_Vargas_Resume.pdf",
   skills: [
@@ -92,12 +113,24 @@ export const DATA = {
       href: "https://www.dti.gov.ph/",
       badges: [],
       location: "Regional Government Center, Carig Sur 3500 Tuguegarao City, Philippines",
+      title: "Multimedia Artist",
+      logoUrl: "/dti-new.png",
+      start: "Jan 2026",
+      end: "Present",
+      description:
+        "Create and edit videos, graphics, and digital materials for DTI Region 2's communications and events. Work with internal teams on creative materials for digital platforms, presentations, and promotional campaigns.",
+    },
+    {
+      company: "Department of Trade and Industry",
+      href: "https://www.dti.gov.ph/",
+      badges: [],
+      location: "Regional Government Center, Carig Sur 3500 Tuguegarao City, Philippines",
       title: "IT Officer & PBIDC Admin",
       logoUrl: "/dti-new.png",
       start: "Oct 2025",
       end: "Present",
       description:
-        "Co-developed and launched DTIR2 InfoHub, the region's information and internal services portal for announcements, documents, hall and driver bookings, and IT requests. Facilitates full liquidation of cash advances within prescribed time. Monitors fund liquidation and submit monthly report. Maintains proper procurement and financial records. Ensures uninterrupted provision of support services to PBIDC and NICC. Performs IT-related functions and submits monthly report based on the Key Performance Indicators set by DTI",
+        "Co-developed and launched DTIR2 InfoHub, the region's information and internal services portal for announcements, documents, hall and driver bookings, and IT requests. Provide IT support for the office's hardware, software, and network, and report monthly against DTI's IT performance indicators. Also handle PBIDC and NICC support services, fund liquidation, and procurement records.",
     },
     {
       company: "Codebility",
@@ -152,6 +185,14 @@ export const DATA = {
     {
       school: "Cagayan State University",
       href: "https://csu.edu.ph/",
+      degree: "Master of Science in Information Technology (MSIT)",
+      logoUrl: "/csu.png",
+      start: "2026",
+      end: "Present",
+    },
+    {
+      school: "Cagayan State University",
+      href: "https://csu.edu.ph/",
       degree: "Bachelor of Science in Information Technology Major in Programming",
       awards: [
         "Best Capstone",
@@ -199,6 +240,47 @@ export const DATA = {
       ],
       image: "/infohub.png",
       video: "",
+      caseStudy: {
+        slug: "dtir2-infohub",
+        role: "Co-developer (team of two)",
+        client: "DTI Region 2",
+        status: "Live",
+        summary:
+          "A public information site and a set of online services for DTI Region 2 staff, replacing paper forms and messages with one portal.",
+        sections: [
+          {
+            heading: "The problem",
+            paragraphs: [
+              "DTI Region 2 needed one place for the public to find announcements, activities, press releases, and documents. Inside the office, booking a hall, requesting a driver, asking IT for help, or borrowing equipment ran on paper forms and messages, so it was hard to see what was free or where a request stood.",
+            ],
+          },
+          {
+            heading: "What we built",
+            bullets: [
+              "Public site: announcements, a calendar of activities, press releases, downloadable documents, an office directory, site-wide search, and accessibility options (text size, high contrast).",
+              "Hall booking with live availability. A free slot is booked instantly, and the database itself rejects two bookings that overlap, even if two people click at the same moment.",
+              "Driver requests that an admin approves and assigns, with a daily board showing which drivers are on a trip.",
+              "IT service tickets with photo attachments and a full status flow: submitted, in progress, resolved, then closed by the requester or reopened.",
+              "IT equipment requests based on the office's own paper forms. Approved requests print as the filled-in ICT request form and property pass slip.",
+              "An admin panel where each admin signs in with their own account to manage content and approve requests.",
+            ],
+          },
+          {
+            heading: "Hard parts",
+            bullets: [
+              "Moving from local files to Supabase (PostgreSQL and storage) without losing content, using a migration script with a dry-run mode.",
+              "Replacing one shared admin password with per-person accounts: hashed passwords, a forced password change on first sign-in, lockout after repeated failed logins, and sessions that end when a password is reset or an account is removed.",
+              "Working within Vercel's upload size limit by capping file sizes and warning in the browser before the upload starts.",
+            ],
+          },
+          {
+            heading: "Result",
+            paragraphs: [
+              "The portal is live at dtir2infohub.vercel.app. Its staff directory holds 91 DTI Region 2 personnel, who now book halls and drivers, file IT tickets, and request equipment online and can track every request.",
+            ],
+          },
+        ],
+      },
     },
     {
       title: "Asset Tracking and Management System for Property, Plant & Equipment",
@@ -231,17 +313,17 @@ export const DATA = {
       active: true,
       featured: true,
       description:
-        "A crime and incident reporting system built for PNP Police Regional Office 2. Citizens use the mobile app to file reports with photos and their GPS location, find the nearest police station and its hotline, and get push notifications as their report is handled. Officers monitor reports and print summaries from a web dashboard. Now being rebuilt in Flutter on Supabase.",
+        "A crime and incident reporting system built for PNP Police Regional Office 2. Citizens use the mobile app to file reports with photos and their GPS location, find the nearest police station and its hotline, and get push notifications as their report is handled. Officers monitor reports and print summaries from a web dashboard. Version 2 is in progress: a Flutter app on Supabase with a new Next.js dashboard for officers.",
       technologies: [
-        "Next.js",
         "Ionic Angular",
-        "MySQL",
-        "Javascript",
-        "Bootstrap",
+        "Capacitor",
         "PHP",
         "Laravel",
-        "Capacitor",
+        "MySQL",
         "Google Maps",
+        "v2: Flutter",
+        "v2: Supabase",
+        "v2: Next.js",
       ],
       links: [
         {
@@ -252,6 +334,50 @@ export const DATA = {
       ],
       image: "/e-sumbong.png",
       video: "",
+      caseStudy: {
+        slug: "e-sumbong",
+        role: "Full-stack developer",
+        client: "PNP Police Regional Office 2",
+        status: "v1 built · v2 in progress",
+        summary:
+          "A mobile app for citizens to report crimes and incidents, and a dashboard for the police officers who handle them.",
+        sections: [
+          {
+            heading: "The problem",
+            paragraphs: [
+              "Reporting an incident to PRO 2 meant calling or going to a station, and citizens often didn't know which station was nearest or how to reach it. Officers had no single view of incoming reports to track and summarise.",
+            ],
+          },
+          {
+            heading: "What I built (v1)",
+            bullets: [
+              "A mobile app (Ionic Angular + Capacitor) where citizens file reports with photos and their GPS location.",
+              "Nearest-station lookup with Google Maps, showing the station's hotline.",
+              "Push notifications that tell citizens as their report moves along.",
+              "A web dashboard where officers monitor incoming reports and generate and print summaries.",
+              "The PHP backend and MySQL database behind both.",
+            ],
+          },
+          {
+            heading: "Version 2: Flutter + Supabase",
+            paragraphs: [
+              "I'm rebuilding the app in Flutter on Supabase, with a new Next.js dashboard for officers.",
+            ],
+            bullets: [
+              "Database rules (row-level security) so citizens can only see their own reports, and officers and admins get only the access their role allows.",
+              "Officers sign in as themselves on the dashboard, so the app never holds a key that could open the whole database.",
+              "The dashboard updates live as new reports come in, without refreshing the page.",
+              "Automated tests run against an in-memory fake backend, so the app can be tested without touching real data.",
+            ],
+          },
+          {
+            heading: "What I learned",
+            paragraphs: [
+              "v1 taught me the whole path from a citizen's phone to an officer's printout. For v2 I moved access rules into the database itself, so a mistake in the app can't expose other people's reports.",
+            ],
+          },
+        ],
+      },
     },
     {
       title: "Pulse by PV – Browser Drum Machine & Bass Synth",
