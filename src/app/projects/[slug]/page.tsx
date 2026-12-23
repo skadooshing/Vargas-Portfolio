@@ -172,6 +172,34 @@ export default function CaseStudyPage({
         </BlurFade>
       ))}
 
+      {"gallery" in study && (
+        <BlurFade delay={BLUR_FADE_DELAY * 12}>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold">{study.gallery.title}</h2>
+            <p className="text-sm text-muted-foreground">{study.gallery.note}</p>
+            <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
+              {study.gallery.images.map((shot) => (
+                <figure
+                  key={shot.src}
+                  className="w-44 shrink-0 snap-start space-y-2 sm:w-auto"
+                >
+                  <Image
+                    src={shot.src}
+                    alt={shot.caption}
+                    width={360}
+                    height={780}
+                    className="w-full rounded-2xl border bg-card"
+                  />
+                  <figcaption className="text-xs text-muted-foreground">
+                    {shot.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        </BlurFade>
+      )}
+
       <BlurFade delay={BLUR_FADE_DELAY * 12}>
         <section className="space-y-3">
           <h2 className="text-xl font-bold">Built with</h2>

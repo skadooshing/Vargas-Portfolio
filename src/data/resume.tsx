@@ -43,6 +43,29 @@ export const DATA = {
       tools: ["Video editing", "Graphic design", "Figma"],
     },
   ],
+  // "How I work" steps, shown under the services cards.
+  process: [
+    {
+      title: "Talk it through",
+      description:
+        "A short call or chat about what you need, who will use it, and your deadline. No cost, no commitment.",
+    },
+    {
+      title: "Scope and quote",
+      description:
+        "I send a written list of what I'll build, what's not included, a timeline, and a fixed price, so there are no surprises.",
+    },
+    {
+      title: "Build in the open",
+      description:
+        "You get a working link early and regular updates as features land, so you can give feedback before anything is final.",
+    },
+    {
+      title: "Handover",
+      description:
+        "You get the source code, logins, and a short guide for your team. I stay available for fixes after launch.",
+    },
+  ],
   summary:
     "I'm an IT graduate from Cagayan State University (Best Capstone, Academic Distinction, Academic Excellence, Leadership Award, Scholastic Award) and a finalist in the DICT Regional Pitching Competition. I build web and mobile systems that real offices use: DTI Region 2's InfoHub portal and PNP PRO 2's E-Sumbong crime-reporting app. I also make videos and graphics as DTI Region 2's Multimedia Artist, so I can handle both the build and the visuals. I'm currently taking my Master of Science in Information Technology (MSIT).",
   avatarUrl: "/try.jpg",
@@ -320,13 +343,24 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/e-sumbong.png",
+      image: "/e-sumbong-v2.png",
       video: "",
       caseStudy: {
         slug: "e-sumbong",
         role: "Full-stack developer",
         client: "PNP Police Regional Office 2",
         status: "v1 built · v2 in progress",
+        gallery: {
+          title: "Screens from v2",
+          note: "Rendered from the Flutter app with sample data. Names, reports, and phone numbers are made up.",
+          images: [
+            { src: "/e-sumbong/1_login.png", caption: "Sign in" },
+            { src: "/e-sumbong/2_home.png", caption: "Pick what happened" },
+            { src: "/e-sumbong/3_report.png", caption: "Photos, GPS location, nearest station" },
+            { src: "/e-sumbong/4_alerts.png", caption: "Track each report's status" },
+            { src: "/e-sumbong/5_hotlines.png", caption: "Police hotlines across Region 2" },
+          ],
+        },
         summary:
           "A mobile app for citizens to report crimes and incidents, and a dashboard for the police officers who handle them.",
         sections: [

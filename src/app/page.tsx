@@ -206,6 +206,28 @@ export default function Page() {
           })}
         </div>
         <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <div className="space-y-3 pt-2">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              How I work
+            </h3>
+            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {DATA.process.map((step, id) => (
+                <li key={step.title} className="flex gap-3 sm:flex-col sm:gap-2">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border bg-card text-xs font-semibold">
+                    {id + 1}
+                  </span>
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold">{step.title}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </BlurFade>
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
           <a
             href={`mailto:${DATA.contact.email}?subject=Project%20inquiry`}
             className={buttonVariants({ size: "sm" })}
