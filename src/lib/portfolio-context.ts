@@ -27,6 +27,11 @@ export function buildPortfolioContext(): string {
     lines.push(`- ${service.title}: ${service.description}`);
   }
 
+  lines.push("", "## How I work with clients");
+  DATA.process.forEach((step, i) => {
+    lines.push(`${i + 1}. ${step.title}: ${step.description}`);
+  });
+
   lines.push("", "## Skills");
   for (const group of DATA.skills) {
     lines.push(`- ${group.category}: ${group.items.join(", ")}`);
